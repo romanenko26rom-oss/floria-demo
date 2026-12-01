@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-serif-editorial: "Didot", "Bodoni 72", "Bodoni MT", "Times New Roman", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.hero-frame {
+  container-type: inline-size;
+}
+
+.hero-wordmark {
+  font-family: var(--font-serif-editorial);
+}
+
+.hero-headline {
+  /* Fluid vw fallback followed by container-relative sizing so FLORIA spans cleanly while staying centered */
+  font-size: clamp(3.25rem, 23.5vw, 27rem);
+  font-size: clamp(3.25rem, 28.4cqi, 27rem);
+  line-height: 0.82;
+  letter-spacing: -0.038em;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55), 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.footer-wordmark-display {
+  font-size: clamp(3.25rem, 23.5vw, 27rem);
+  font-size: clamp(3.25rem, 28.2cqi, 27rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}
+
+.header-text-legible {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.95),
+    0 2px 12px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(0, 0, 0, 0.65);
+}
+
+.hero-spotlight-mask {
+  -webkit-mask-image: radial-gradient(
+    circle 0px at -9999px -9999px,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    circle 0px at -9999px -9999px,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
